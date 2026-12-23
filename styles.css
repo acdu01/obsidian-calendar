@@ -1,0 +1,439 @@
+.tc-root,
+.tc-form {
+  --tc-blue: #286ad4;
+  --tc-red: #cf4056;
+  --tc-tint: color-mix(in srgb, var(--interactive-accent) 12%, transparent);
+  color: var(--text-normal);
+  font: var(--font-ui-small) / 1.45 var(--font-interface);
+}
+.theme-dark .tc-root,
+.theme-dark .tc-form {
+  --tc-blue: #83b6ff;
+  --tc-red: #ff8897;
+}
+:is(.tc-form, .tc-root) .tc-blue {
+  --tc-hue: var(--tc-blue);
+}
+:is(.tc-form, .tc-root) .tc-green {
+  --tc-hue: light-dark(#078577, #52c5ae);
+}
+:is(.tc-form, .tc-root) .tc-violet {
+  --tc-hue: light-dark(#8a54d1, #b79af6);
+}
+:is(.tc-form, .tc-root) .tc-gold {
+  --tc-hue: light-dark(#ae650d, #efb45c);
+}
+:is(.tc-form, .tc-root) .tc-gray {
+  --tc-hue: var(--text-muted);
+}
+.tc-root,
+.tc-form,
+.tc-root *,
+.tc-form * {
+  box-sizing: border-box;
+}
+.tc-root.tc-root {
+  height: 100%;
+  min-width: 0;
+  overflow: auto;
+  background: var(--background-secondary);
+  padding: 12px clamp(8px, 4%, 18px) 20px;
+  container: taskCal/inline-size;
+  font-family: var(--font-interface);
+  font-size: var(--font-ui-small, 13px);
+}
+.tc-root button,
+.tc-form button:not(.mod-cta) {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  color: var(--text-muted);
+  background: transparent;
+  box-shadow: none;
+  border: 0;
+  border-radius: 6px;
+  min-width: 0;
+  width: auto;
+  min-height: 28px;
+  height: auto;
+  font: inherit;
+  font-size: 12px;
+  padding: 4px 7px;
+  white-space: normal;
+  cursor: pointer;
+  margin: 0;
+}
+.tc-root button:hover,
+.tc-form button:not(.mod-cta):hover {
+  background: var(--background-modifier-hover);
+  color: var(--text-normal);
+}
+.tc-root button:focus-visible,
+.tc-form button:focus-visible {
+  outline: 2px solid var(--interactive-accent);
+  outline-offset: 1px;
+}
+.tc-root svg {
+  width: 16px;
+  height: 16px;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+  fill: none;
+  flex-shrink: 0;
+}
+.tc-between,
+.tc-tools,
+.tc-tabs,
+.tc-swatches,
+.tc-fields,
+.tc-switch,
+.tc-key,
+.tc-key > span {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+.tc-between {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.tc-tabs {
+  background: var(--background-modifier-hover);
+  border-radius: 8px;
+  padding: 3px;
+  gap: 2px;
+}
+.tc-tabs button {
+  padding: 4px 13px;
+  min-height: 26px;
+  font-weight: 500;
+}
+.tc-tabs button[aria-pressed='true'] {
+  background: var(--background-primary);
+  box-shadow: 0 1px 3px #0002;
+  color: var(--text-normal);
+  font-weight: 600;
+}
+.tc-tools {
+  gap: 0;
+}
+.tc-tools button {
+  padding: 5px;
+}
+.tc-top .tc-tools button {
+  padding: 6px;
+}
+.tc-nav {
+  margin: 13px 0 9px;
+}
+.tc-nav strong {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+.tc-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  align-items: center;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.tc-dow {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-muted);
+  padding-bottom: 6px;
+}
+.tc-grid .tc-cell {
+  height: 45px;
+  padding: 1px 0;
+  gap: 2px;
+  min-width: 0;
+  flex-direction: column;
+  color: var(--text-normal);
+  font-size: 13px;
+  line-height: 1;
+}
+.tc-cell.tc-out {
+  color: var(--text-faint);
+}
+.tc-cell[aria-current='date'] .tc-number {
+  font-weight: 750;
+  color: var(--text-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.tc-number {
+  display: grid;
+  place-items: center;
+  width: min(30px, 100%);
+  aspect-ratio: 1;
+  border: 2px solid transparent;
+  border-radius: 100%;
+}
+.tc-cell[aria-pressed='true'] .tc-number {
+  color: var(--text-on-accent);
+  font-weight: 600;
+  background: var(--interactive-accent);
+  text-decoration: none;
+}
+.tc-root .tc-recorded,
+.tc-root .tc-predicted {
+  border: 2px solid var(--tc-red);
+}
+.tc-root .tc-predicted {
+  border-style: dashed;
+}
+.tc-cell[aria-pressed='true'] :is(.tc-recorded, .tc-predicted) {
+  box-shadow: inset 0 0 0 2px var(--background-secondary);
+}
+.tc-grid button.tc-drop {
+  background: var(--tc-tint);
+  box-shadow: inset 0 0 0 2px var(--interactive-accent);
+}
+.tc-dots {
+  height: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  font-size: 10px;
+}
+.tc-dot,
+.tc-circle {
+  display: inline-block;
+  flex-shrink: 0;
+  border-radius: 50%;
+}
+.tc-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--tc-hue);
+}
+.tc-dot.tc-plan {
+  background: transparent;
+  border: 1.5px solid var(--tc-hue);
+}
+.tc-circle {
+  width: 11px;
+  height: 11px;
+}
+.tc-key {
+  padding: 11px 1px 14px;
+  gap: 6px 14px;
+  flex-wrap: wrap;
+  color: var(--text-muted);
+  font-size: 11px;
+}
+.tc-key .tc-dot {
+  width: 8px;
+  height: 8px;
+}
+.tc-key .tc-circle {
+  border-width: 1.5px;
+}
+.tc-toolbar {
+  border-top: 1px solid var(--background-modifier-border);
+  padding: 9px 0 0;
+}
+.tc-toolbar .tc-inbox {
+  background: var(--background-modifier-hover);
+  padding-inline: 10px;
+}
+.tc-toolbar .tc-inbox[aria-pressed='true'],
+.tc-toolbar .tc-add {
+  background: var(--tc-tint);
+  color: var(--text-accent);
+  font-weight: 600;
+}
+.tc-label {
+  margin: 14px 0 4px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.tc-label button {
+  padding: 0;
+  font-size: 13px;
+  min-height: 22px;
+  color: var(--text-normal);
+  font-weight: 600;
+}
+.tc-label .tc-current {
+  color: var(--text-accent);
+}
+.tc-label .tc-period-label {
+  color: var(--tc-red);
+  font-size: 11px;
+  font-weight: 500;
+}
+.tc-row {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr) 28px;
+  gap: 3px;
+  align-items: start;
+  padding: 6px 0;
+  cursor: grab;
+}
+.tc-row input[type='checkbox'] {
+  margin: 3px;
+  width: 15px;
+  height: 15px;
+  accent-color: var(--interactive-accent);
+  cursor: pointer;
+}
+.tc-row .tc-jump {
+  display: flex;
+  align-items: start;
+  gap: 3px;
+  flex-direction: column;
+  text-align: left;
+  color: var(--text-normal);
+  padding: 1px 3px;
+  width: 100%;
+  line-height: 1.35;
+  font-size: 13px;
+}
+.tc-task,
+.tc-meta {
+  display: block;
+  width: 100%;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+.tc-meta,
+.tc-muted,
+.tc-empty {
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+.tc-kind {
+  color: var(--tc-hue);
+  font-weight: 550;
+}
+.tc-edit svg {
+  width: 14px;
+  height: 14px;
+}
+.tc-empty {
+  padding: 8px 0;
+}
+.tc-done .tc-task {
+  color: var(--text-muted);
+  text-decoration: line-through;
+}
+.tc-form {
+  padding-block: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  font-size: 14px;
+}
+.tc-form .tc-subject {
+  font-weight: 550;
+  overflow-wrap: anywhere;
+}
+.tc-form .tc-name,
+.tc-form .tc-submit {
+  width: 100%;
+  min-height: 36px;
+}
+.tc-form .tc-fields {
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.tc-form .tc-field {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 132px;
+  min-width: 0;
+  gap: 5px;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+.tc-field input,
+.tc-form .tc-name {
+  color: var(--text-normal);
+  padding: 6px 8px;
+  min-width: 0;
+  width: 100%;
+  min-height: 36px;
+  font: inherit;
+  font-size: 14px;
+  background: var(--background-primary);
+  border-radius: 6px;
+  border: 1px solid var(--background-modifier-border);
+}
+.tc-form small:empty,
+.tc-form .tc-error:empty,
+.tc-history:empty {
+  display: none;
+}
+.tc-form .tc-error {
+  color: var(--text-error);
+}
+.tc-swatches button.tc-swatch {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  padding: 0;
+}
+.tc-swatch i {
+  width: 20px;
+  height: 20px;
+  display: block;
+  border-radius: 50%;
+  background: var(--tc-hue);
+}
+.tc-swatches button.tc-swatch[aria-pressed='true'] {
+  border: 2px solid var(--tc-hue);
+}
+.tc-form p {
+  margin: 0;
+  line-height: 1.6;
+}
+.tc-form .tc-history {
+  max-height: 150px;
+  overflow-y: auto;
+  line-height: 1.6;
+  font-size: 13px;
+}
+.tc-form .tc-history button {
+  color: var(--text-error);
+}
+@container taskCal (max-width:267px) {
+  .tc-nav strong {
+    font-size: 13px;
+  }
+  .tc-key {
+    gap: 5px 8px;
+  }
+  .tc-nav button {
+    font-size: 11px;
+    padding-inline: 3px;
+  }
+  .tc-tabs button {
+    padding-inline: 7px;
+  }
+  .tc-dots {
+    gap: 1px;
+  }
+}
+@media (pointer: coarse) {
+  .tc-root button:not(.tc-cell),
+  .tc-form button:not(.tc-swatch) {
+    min-height: 38px;
+  }
+  .tc-form input:not([type='checkbox']) {
+    font-size: 16px;
+  }
+  .tc-row {
+    grid-template-columns: 25px minmax(0, 1fr) 36px;
+  }
+  .tc-row input[type='checkbox'] {
+    width: 19px;
+    height: 19px;
+  }
+}

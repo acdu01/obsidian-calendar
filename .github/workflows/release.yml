@@ -1,0 +1,59 @@
+name: Publish BRAT release
+on:
+  push:
+    branches: [main]
+    paths:
+      - manifest.json
+      - .github/workflows/release.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: calendar-release
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: plugin
+          path: |
+            dist/sidebar-task-calendar/main.js
+            dist/sidebar-task-calendar/manifest.json
+            dist/sidebar-task-calendar/styles.css
+          if-no-files-found: error
+          retention-days: 1
+  release:
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: plugin
+      - name: Publish version from manifest
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          version=$(jq -er '.version' manifest.json)
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          if gh release view "$version" >/dev/null 2>&1; then
+            echo "Version $version already exists"
+            exit 0
+          fi
+          gh release create "$version" main.js manifest.json styles.css \
+            --target "$GITHUB_SHA" --title "Task Calendar $version" \
+            --notes "Install through BRAT using $GH_REPO. See the README for shortcuts, date fields, and storage details."

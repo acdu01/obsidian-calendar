@@ -1,0 +1,9 @@
+{
+  "id": "sidebar-task-calendar",
+  "name": "Task Calendar",
+  "version": "0.1.0",
+  "minAppVersion": "1.8.0",
+  "description": "Plan tasks and deadlines in the sidebar, schedule note checkboxes, and optionally mark cycle dates.",
+  "author": "acdu01",
+  "isDesktopOnly": false
+}
